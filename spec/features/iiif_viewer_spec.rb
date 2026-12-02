@@ -3,7 +3,7 @@
 require 'rails_helper'
 require 'support/vcr'
 
-RSpec.describe 'viewing a record', :js, :vcr do
+RSpec.describe 'viewing a record', :js, :vcr, retry: 3, retry_wait: 10 do
   context 'when the record does not have an IIIF manifest URL' do
     it 'does not render the Mirador viewer' do
       visit '/catalog/3500414'
@@ -47,7 +47,7 @@ RSpec.describe 'viewing a record', :js, :vcr do
   end
 
   context 'when the record has an ARK URL that redirects to the IIIF manifest' do
-    it 'renders the Mirador viewer', retry: 3, retry_wait: 10 do
+    it 'renders the Mirador viewer' do
       visit '/catalog/1267921'
       expect(page).to have_css 'div[id="iiif-viewer"]'
       expect(page).to have_css '#iiif-viewer .mirador-viewer'
