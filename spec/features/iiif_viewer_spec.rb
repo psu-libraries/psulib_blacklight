@@ -12,6 +12,16 @@ RSpec.describe 'viewing a record', :js, :vcr do
   end
 
   context 'when the record has an IIIF manifest URL' do
+    # Stub the IIIF manifest request to return the fixture manifest JSON
+    # usual stubbing patterns (allow, stub_request, vcr, etc are not compatible with js .fetch)
+    before do
+      stub_iiif_manifest('2025781_manifest.json', 'cdm17287.contentdm.oclc.org/iiif/info/maps1/30130/manifest.json')
+    end
+
+    after do
+      cleanup_iiif_stubs
+    end
+
     it 'renders the Mirador viewer with no workspace type' do
       visit '/catalog/2025781'
       expect(page).to have_css 'div[id="iiif-viewer"]'
@@ -35,6 +45,19 @@ RSpec.describe 'viewing a record', :js, :vcr do
     # words, this example is fabricated, but it should represent what this would actually
     # look like if a real example existed.
 
+    before do
+      stub_multiple_iiif_manifests({
+                                     'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/9747/manifest.json' =>
+                                       '7280921_1_manifest.json',
+                                     'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/14127/manifest.json' =>
+          '7280921_2_manifest.json'
+                                   })
+    end
+
+    after do
+      cleanup_iiif_stubs
+    end
+
     it 'renders the Mirador viewer with a mosaic workspace' do
       visit '/catalog/7280921'
       expect(page).to have_css 'div[id="iiif-viewer"]'
@@ -47,7 +70,15 @@ RSpec.describe 'viewing a record', :js, :vcr do
   end
 
   context 'when the record has an ARK URL that redirects to the IIIF manifest' do
-    it 'renders the Mirador viewer', retry: 3, retry_wait: 10 do
+    before do
+      stub_iiif_manifest('1267921_manifest.json', 'digital.libraries.psu.edu/iiif/info/Comparatist/manifest.json')
+    end
+
+    after do
+      cleanup_iiif_stubs
+    end
+
+    it 'renders the Mirador viewer' do
       visit '/catalog/1267921'
       expect(page).to have_css 'div[id="iiif-viewer"]'
       expect(page).to have_css '#iiif-viewer .mirador-viewer'
