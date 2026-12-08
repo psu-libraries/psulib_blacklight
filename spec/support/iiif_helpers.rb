@@ -9,9 +9,7 @@ module IIIFHelpers
   # Example:
   #   stub_iiif_manifest('1267921_manifest.json', 'digital.libraries.psu.edu/iiif/info/Comparatist/manifest.json')
   def stub_iiif_manifest(manifest_fixture_path, manifest_url)
-    manifest = File.read(
-      Rails.root.join("spec/fixtures/iiif/#{manifest_fixture_path}")
-    )
+    manifest = Rails.root.join("spec/fixtures/iiif/#{manifest_fixture_path}").read
 
     script = <<~JS
       const originalFetch = window.fetch;
@@ -53,9 +51,7 @@ module IIIFHelpers
   def stub_multiple_iiif_manifests(manifests)
     manifest_responses = {}
     manifests.each do |url, fixture_path|
-      manifest_responses[url] = File.read(
-        Rails.root.join("spec/fixtures/iiif/#{fixture_path}")
-      )
+      manifest_responses[url] = Rails.root.join("spec/fixtures/iiif/#{fixture_path}").read
     end
 
     script = <<~JS

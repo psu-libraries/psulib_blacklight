@@ -47,11 +47,11 @@ RSpec.describe 'viewing a record', :js, :vcr do
 
     before do
       stub_multiple_iiif_manifests({
-        'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/9747/manifest.json' =>
-          '7280921_1_manifest.json',
-        'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/14127/manifest.json' =>
+                                     'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/9747/manifest.json' =>
+                                       '7280921_1_manifest.json',
+                                     'https://cdm17287.contentdm.oclc.org/iiif/info/maps1/14127/manifest.json' =>
           '7280921_2_manifest.json'
-      })
+                                   })
     end
 
     after do
